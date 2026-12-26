@@ -1,150 +1,90 @@
 <!DOCTYPE html>
 <html lang="de">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>BLOCKHOST | Minecraft Hosting</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BLOCKHOST – Dashboard</title>
 <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    body {
-      background: #0b0912;
-      color: white;
-      font-family: Arial, sans-serif;
-    }
-
-    header {
-      padding: 24px 8%;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      border-bottom: 1px solid #292035;
-    }
-
-    .logo {
-      color: #b76aff;
-      font-size: 27px;
-      font-weight: bold;
-    }
-
-    nav a {
-      color: #ddd;
-      text-decoration: none;
-      margin-left: 20px;
-    }.hero {
-      text-align: center;
-      padding: 100px 20px;
-    }
-
-    .hero h1 {
-      font-size: 55px;
-      margin-bottom: 20px;
-    }
-
-    .hero span {
-      color: #b76aff;
-    }
-
-    .hero p {
-      color: #aaa;
-      font-size: 17px;
-      margin-bottom: 30px;
-    }button {
-      background: #963fff;
-      border: none;
-      padding: 15px 28px;
-      color: white;
-      border-radius: 9px;
-      font-size: 16px;
-      cursor: pointer;
-    }
-
-    .features {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-      gap: 20px;
-      padding: 20px 8% 80px;
-    }
-
-    .card {
-      background: #171222;
-      border: 1px solid #392451;
-      padding: 30px;
-      border-radius: 15px;
-    }.card h2 {
-      color: #bd83ff;
-      margin-bottom: 12px;
-    }
-
-    .card p {
-      color: #aaa;
-      line-height: 1.5;
-    }
-
-    footer {
-      text-align: center;
-      padding: 30px;
-      color: #777;
-      border-top: 1px solid #292035;
-    }
+*{box-sizing:border-box}
+body{margin:0;background:#090810;color:white;font-family:Arial,sans-serif}
+header{padding:22px 7%;border-bottom:1px solid #292035;display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:27px;font-weight:bold;color:#a970ff}
+.logo span{color:white}
+main{max-width:1000px;margin:55px auto;padding:20px}
+h1{font-size:38px;margin-bottom:8px}
+.subtitle{color:#aaa}
+.card{background:#15121f;border:1px solid #302442;border-radius:15px;padding:24px;margin-top:25px}
+label{display:block;margin:18px 0 8px;color:#ccc}
+select,input{width:100%;padding:14px;background:#0d0b14;border:1px solid #49345f;border-radius:8px;color:white}
+button{background:#914cff;color:white;border:0;border-radius:9px;padding:14px 22px;font-weight:bold;cursor:pointer;margin-top:20px}
+button:hover{background:#a96aff}
+.server{padding:16px;background:#0d0b14;border-radius:10px;margin-top:15px}
+.status{color:#ffbd55}
+.small{color:#999;font-size:13px;margin-top:20px}
   </style>
 </head>
-
 <body>
+<header>
+<div class="logo">BLOCK<span>HOST</span></div>
+<div>Dein Minecraft Hosting</div>
+</header>
+<main>
+<h1>Dein Server. Deine Welt.</h1>
+<p class="subtitle">Erstelle und verwalte deine Minecraft-Server.</p>
 
-  <header>
-    <div class="logo">◆ BLOCKHOST</div>
+<section class="card">
+<h2>Neuen Server konfigurieren</h2>
 
-    <nav>
-      <a href="#">Startseite</a>
-      <a href="#features">Features</a>
-    </nav>
-  </header>
+<label>Servername</label>
+<input id="serverName" placeholder="Mein Minecraft Server">
 
-  <section class="hero">
-    <h1>YOUR SERVER.<br>
-      <span>YOUR WORLD.</span>
-    </h1>
+<label>Spielversion</label>
+<select id="edition">
+<option>Java Edition</option>
+<option>Bedrock Edition</option>
+</select>
 
-    <p>
-      Kostenloses Minecraft Hosting.
-      Deine Welt beginnt hier.
-    </p>
+<label>Arbeitsspeicher (RAM)</label>
+<select id="ram">
+<option>2 GB</option>
+<option>4 GB</option>
+<option>6 GB</option>
+<option>8 GB</option>
+<option>12 GB</option>
+<option>16 GB</option>
+</select>
+<button onclick="createServer()">Server erstellen</button>
+<div id="message"></div>
+</section>
 
-    <button onclick="alert('BLOCKHOST kommt bald!')">
-      Server erstellen
-    </button>
-  </section>
+<section class="card">
+<h2>Meine Server</h2>
+<div id="servers">Noch keine Server erstellt.</div>
+</section>
 
-  <section class="features" id="features">
+<p class="small">BLOCKHOST – Dein Minecraft Hosting Projekt.</p>
+</main>
 
-    <div class="card">
-      <h2>⚡ Kostenlos</h2>
-      <p>Unser Ziel ist kostenloses Minecraft Hosting.</p>
-    </div>
+<script>
+function createServer(){
+const name=document.getElementById("serverName").value.trim();
+const edition=document.getElementById("edition").value;
+const ram=document.getElementById("ram").value;
+const message=document.getElementById("message");
 
-    <div class="card">
-      <h2>🧠 Bis zu 16 GB</h2>
-      <p>Geplantes RAM-Limit pro Server, abhängig von der Hardware.</p>
-    </div><div class="card">
-      <h2>🎮 Java & Bedrock</h2>
-      <p>Unterstützung für beide Minecraft-Editionen.</p>
-    </div>
+if(!name){
+message.textContent="Bitte gib einen Servernamen ein.";
+return;
+}const server=document.createElement("div");
+server.className="server";
+server.innerHTML="<strong></strong><p></p><span class='status'>Demo – noch nicht gestartet</span>";
+server.querySelector("strong").textContent=name;
+server.querySelector("p").textContent=edition+" · "+ram+" RAM";
 
-    <div class="card">
-      <h2>💜 Modernes Panel</h2>
-      <p>Ein eigenes Dashboard zur Verwaltung deiner Server.</p>
-    </div>
-
-  </section>
-
-  <footer>
-    © 2026 BLOCKHOST – Minecraft Hosting
-  </footer>
-
+document.getElementById("servers").appendChild(server);
+message.textContent="Server-Konfiguration erstellt!";
+document.getElementById("serverName").value="";
+}
+</script>
 </body>
 </html>
