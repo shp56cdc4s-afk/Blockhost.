@@ -1,1 +1,150 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BLOCKHOST | Minecraft Hosting</title>
+<style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
+    body {
+      background: #0b0912;
+      color: white;
+      font-family: Arial, sans-serif;
+    }
+
+    header {
+      padding: 24px 8%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #292035;
+    }
+
+    .logo {
+      color: #b76aff;
+      font-size: 27px;
+      font-weight: bold;
+    }
+
+    nav a {
+      color: #ddd;
+      text-decoration: none;
+      margin-left: 20px;
+    }.hero {
+      text-align: center;
+      padding: 100px 20px;
+    }
+
+    .hero h1 {
+      font-size: 55px;
+      margin-bottom: 20px;
+    }
+
+    .hero span {
+      color: #b76aff;
+    }
+
+    .hero p {
+      color: #aaa;
+      font-size: 17px;
+      margin-bottom: 30px;
+    }button {
+      background: #963fff;
+      border: none;
+      padding: 15px 28px;
+      color: white;
+      border-radius: 9px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    .features {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 20px;
+      padding: 20px 8% 80px;
+    }
+
+    .card {
+      background: #171222;
+      border: 1px solid #392451;
+      padding: 30px;
+      border-radius: 15px;
+    }.card h2 {
+      color: #bd83ff;
+      margin-bottom: 12px;
+    }
+
+    .card p {
+      color: #aaa;
+      line-height: 1.5;
+    }
+
+    footer {
+      text-align: center;
+      padding: 30px;
+      color: #777;
+      border-top: 1px solid #292035;
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <div class="logo">◆ BLOCKHOST</div>
+
+    <nav>
+      <a href="#">Startseite</a>
+      <a href="#features">Features</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <h1>YOUR SERVER.<br>
+      <span>YOUR WORLD.</span>
+    </h1>
+
+    <p>
+      Kostenloses Minecraft Hosting.
+      Deine Welt beginnt hier.
+    </p>
+
+    <button onclick="alert('BLOCKHOST kommt bald!')">
+      Server erstellen
+    </button>
+  </section>
+
+  <section class="features" id="features">
+
+    <div class="card">
+      <h2>⚡ Kostenlos</h2>
+      <p>Unser Ziel ist kostenloses Minecraft Hosting.</p>
+    </div>
+
+    <div class="card">
+      <h2>🧠 Bis zu 16 GB</h2>
+      <p>Geplantes RAM-Limit pro Server, abhängig von der Hardware.</p>
+    </div><div class="card">
+      <h2>🎮 Java & Bedrock</h2>
+      <p>Unterstützung für beide Minecraft-Editionen.</p>
+    </div>
+
+    <div class="card">
+      <h2>💜 Modernes Panel</h2>
+      <p>Ein eigenes Dashboard zur Verwaltung deiner Server.</p>
+    </div>
+
+  </section>
+
+  <footer>
+    © 2026 BLOCKHOST – Minecraft Hosting
+  </footer>
+
+</body>
+</html>
